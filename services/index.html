@@ -61,8 +61,10 @@
       <section id="inquiry" aria-labelledby="inquiry-title">
         <h2 id="inquiry-title">Project inquiry</h2>
         <p>A few sentences are enough to start a conversation. There’s no obligation. Please leave out confidential details.</p>
-        <form hidden>
-          <label>Your name<input name="person" autocomplete="name" required maxlength="80" pattern=".*\S.*" /></label>
+        <form method="post" action="https://formsubmit.co/support@tamakitech.com">
+          <input type="hidden" name="_subject" value="Project inquiry from tamakitech.com" />
+          <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" />
+          <label>Your name<input name="name" autocomplete="name" required maxlength="80" pattern=".*\S.*" /></label>
           <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
           <label>What are you interested in?
             <select name="interest">
@@ -76,33 +78,52 @@
             <span>Who would use it, and what would it help them do?</span>
             <textarea name="idea" rows="5" maxlength="600" required></textarea>
           </label>
-          <p>Review the draft in your email app and press Send there to complete your inquiry.</p>
-          <button class="action" type="submit">Open email draft</button>
+          <p>FormSubmit forwards your inquiry to Tamaki Technologies. See our <a href="/privacy/#inquiries">privacy policy</a>.</p>
+          <button class="action" type="submit">Send project inquiry</button>
         </form>
+        <p id="inquiry-status" role="status" tabindex="-1"></p>
         <p>You can also email <a href="mailto:support@tamakitech.com">support@tamakitech.com</a> directly.</p>
       </section>
       <script>
         const form = document.querySelector('#inquiry form');
         const idea = form.elements.idea;
         idea.addEventListener('input', () => idea.setCustomValidity(''));
-        form.addEventListener('submit', event => {
+        const sendButton = form.querySelector('button');
+        const feedback = document.getElementById('inquiry-status');
+        form.addEventListener('submit', async event => {
           event.preventDefault();
+          if (sendButton.disabled) return;
           if (!idea.value.trim()) {
             idea.setCustomValidity('Please describe your idea.');
             idea.reportValidity();
             return;
           }
-          const data = new FormData(form);
-          const subject = 'Project inquiry - ' + data.get('interest');
-          const body = [
-            'Name: ' + data.get('person').trim(),
-            'Email: ' + data.get('email'),
-            '', idea.value.trim()
-          ].join('\r\n');
-          window.location.href = 'mailto:support@tamakitech.com?subject=' +
-            encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+          sendButton.disabled = true;
+          feedback.textContent = 'Sending your inquiry…';
+          const controller = new AbortController();
+          const timeout = setTimeout(() => controller.abort(), 20000);
+          try {
+            const response = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+              method: 'POST',
+              headers: { Accept: 'application/json' },
+              body: new FormData(form),
+              signal: controller.signal
+            });
+            const result = await response.json();
+            if (!response.ok || (result.success !== true && result.success !== 'true')) {
+              throw new Error('Submission unconfirmed');
+            }
+            form.reset();
+            form.hidden = true;
+            feedback.textContent = 'Thank you! Your project inquiry was submitted. We’ll reply to the email address you provided.';
+          } catch {
+            feedback.textContent = 'We couldn’t confirm your submission. Your details are still here. Please try again or email us directly.';
+          } finally {
+            clearTimeout(timeout);
+            sendButton.disabled = false;
+            feedback.focus();
+          }
         });
-        form.hidden = false;
       </script>
     </main>
     <footer class="site-footer">
