@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>App Development Services &amp; Partnerships — Tamaki Technologies</title>
+    <meta name="description" content="Explore web and mobile app development, prototypes and partnerships with Tamaki Technologies. Tell us about your project." />
+    <link rel="icon" href="/logo/tamaki-t.png" type="image/png" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z5BKMP6WYL"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-Z5BKMP6WYL');
+    </script>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/services/services.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header">
+      <a class="logo" href="/"><img src="/logo/tamaki-tech.jpg" alt="Tamaki Technologies" /></a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="/">Home</a><a href="/games/">Games</a><a href="/services/" aria-current="page">Services</a><a href="/about/">About</a><a href="/coming-soon/">Coming Soon</a><a href="/contact/">Contact</a>
+      </nav>
+    </header>
+    <main class="page" id="content">
+      <p class="eyebrow">App Development Services &amp; Partnerships</p>
+      <h1>Have an app idea? Let’s build it.</h1>
+      <p>We help entrepreneurs, individuals and small businesses turn ideas into web and mobile apps. Bring us a rough sketch or a detailed plan. Together, we’ll identify the features your users need first and plan a release that fits your budget.</p>
+      <a class="action" href="#inquiry">Tell us about your project</a>
+
+      <h2>App development services</h2>
+      <p>Tamaki Technologies can help you test an idea with a prototype, build a minimum viable product (MVP), or take an app through design, development, testing and launch.</p>
+      <ul>
+        <li>Web apps and mobile apps for iOS and Android</li>
+        <li>Business tools, productivity apps and interactive analytics dashboards</li>
+        <li>Learning apps, games and simulations</li>
+        <li>Subscription-based services</li>
+      </ul>
+
+      <h2>Partnerships &amp; collaboration</h2>
+      <p>Do you know a field well and see a problem an app could solve? We welcome paid development projects and consider joint ventures and revenue sharing on a case-by-case basis. Tell us what you’d bring to the project and where you’d like our help.</p>
+
+      <h2>Explore our work</h2>
+      <ul class="home-games">
+        <li><a href="/games/gomoku/">
+          <img src="/icons/gomoku.png" alt="" />
+          <span><strong>Gomoku</strong>Invite a friend to a private room with a code. Play on the web, iOS or Android in English or Japanese.</span>
+        </a></li>
+        <li><a href="/national-champs-football/">
+          <img src="/icons/national-champs-football.png" alt="" />
+          <span><strong>National Champs – Football</strong>Recruit players and coach a team through multiple simulated seasons. Play offline and save progress on your device.</span>
+        </a></li>
+        <li><a href="/code-breaker/">
+          <img src="/icons/code-breaker.png" alt="" />
+          <span><strong>Code Breaker Puzzle</strong>Try a daily challenge and compare your results with players around the world on global leaderboards.</span>
+        </a></li>
+      </ul>
+
+      <section id="inquiry" aria-labelledby="inquiry-title">
+        <h2 id="inquiry-title">Project inquiry</h2>
+        <p>A few sentences are enough to start a conversation. There’s no obligation. Please leave out confidential details.</p>
+        <form hidden>
+          <label>Your name<input name="person" autocomplete="name" required maxlength="80" pattern=".*\S.*" /></label>
+          <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
+          <label>What are you interested in?
+            <select name="interest">
+              <option>App development</option>
+              <option>Prototype or MVP</option>
+              <option>Partnership or revenue sharing</option>
+              <option selected>Still exploring</option>
+            </select>
+          </label>
+          <label>What would you like to build?
+            <span>Who would use it, and what would it help them do?</span>
+            <textarea name="idea" rows="5" maxlength="600" required></textarea>
+          </label>
+          <p>Review the draft in your email app and press Send there to complete your inquiry.</p>
+          <button class="action" type="submit">Open email draft</button>
+        </form>
+        <p>You can also email <a href="mailto:support@tamakitech.com">support@tamakitech.com</a> directly.</p>
+      </section>
+      <script>
+        const form = document.querySelector('#inquiry form');
+        const idea = form.elements.idea;
+        idea.addEventListener('input', () => idea.setCustomValidity(''));
+        form.addEventListener('submit', event => {
+          event.preventDefault();
+          if (!idea.value.trim()) {
+            idea.setCustomValidity('Please describe your idea.');
+            idea.reportValidity();
+            return;
+          }
+          const data = new FormData(form);
+          const subject = 'Project inquiry - ' + data.get('interest');
+          const body = [
+            'Name: ' + data.get('person').trim(),
+            'Email: ' + data.get('email'),
+            '', idea.value.trim()
+          ].join('\r\n');
+          window.location.href = 'mailto:support@tamakitech.com?subject=' +
+            encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        });
+        form.hidden = false;
+      </script>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <a class="logo" href="/"><img src="/logo/tamaki-tech.jpg" alt="Tamaki Technologies" /></a>
+        <p class="footer-social">
+          <a href="https://www.linkedin.com/company/tamaki-technologies-llc" target="_blank" rel="noopener noreferrer"><img src="/logo/social/linkedin/in-logo/InBug-White.png" alt="LinkedIn" /></a>
+          <a href="https://x.com/tamakitech7" target="_blank" rel="noopener noreferrer"><img src="/logo/social/x/logo.svg" alt="X" /></a>
+          <a href="https://www.instagram.com/tamakitechnologies" target="_blank" rel="noopener noreferrer"><img src="/logo/social/instagram/Instagram_Glyph_White.svg" alt="Instagram" /></a>
+        </p>
+        <p class="footer-copy">© 2026 Tamaki Technologies LLC</p>
+        <p class="footer-role">Independent Game &amp; App Studio</p>
+      </div>
+      <div class="footer-col">
+        <h2>Games</h2>
+        <ul>
+          <li><a href="/national-champs-football/">National Champs – Football</a></li>
+          <li><a href="/code-breaker/">Code Breaker Puzzle</a></li>
+          <li><a href="/games/gomoku/">Gomoku</a></li>
+          <li><a href="/games/rocketpilot/">RocketPilot</a></li>
+          <li><a href="/games/hanafuda/">Hanafuda</a></li>
+          <li><a href="/games/four-in-a-row/">Four in a Row</a></li>
+          <li><a href="/games/koi-koi/">Koi-Koi</a></li>
+          <li><a href="/games/hanafuda-match/">Hanafuda Match</a></li>
+          <li><a href="/games/ochos-locos/">Ochos Locos</a></li>
+          <li><a href="/games/crazy-eights/">Crazy Eights</a></li>
+          <li><a href="/games/thirty-one/">Thirty-One</a></li>
+          <li><a href="/games/dingus/">President</a></li>
+          <li><a href="/games/trade-frenzy/">Trade Frenzy</a></li>
+          <li><a href="/games/the-marble-game/">The Marble Game</a></li>
+          <li><a href="/games/reversi/">Reversi</a></li>
+          <li><a href="/games/dots-and-boxes/">Dots &amp; Boxes</a></li>
+          <li><a href="/games/backgammon/">Backgammon</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Studio</h2>
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/coming-soon/">Coming Soon</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Legal</h2>
+        <ul>
+          <li><a href="/privacy/">Privacy Policy</a></li>
+          <li><a href="/terms/">Terms of Use</a></li>
+          <li><a href="/cookies/">Cookie Policy</a></li>
+          <li><a href="/cookie-settings/">Cookie Settings</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

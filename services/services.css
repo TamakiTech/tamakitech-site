@@ -1,0 +1,62 @@
+.page .eyebrow {
+  margin: 0 0 0.75rem;
+  font-weight: 600;
+  color: #efbe81;
+}
+
+.page h1 {
+  margin-top: 0;
+  line-height: 1.06;
+}
+
+.page .action {
+  display: inline-block;
+  padding: 0.8rem 1.2rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #efbe81;
+  color: var(--bg);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.action:hover { background: var(--ink); }
+.home-games a:hover strong { text-decoration: underline; }
+
+#inquiry, #inquiry :is(input, select, textarea, button) {
+  scroll-margin-top: 11rem;
+}
+
+#inquiry label {
+  display: block;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+#inquiry label span {
+  display: block;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+#inquiry :is(input, select, textarea) {
+  display: block;
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.4rem;
+  background: #24201b;
+  color: var(--ink);
+  line-height: 1.4;
+  font-family: inherit;
+  font-size: 1rem;
+  resize: vertical;
+}
+
+.page :focus-visible {
+  outline: 3px solid #efbe81;
+  outline-offset: 3px;
+}
